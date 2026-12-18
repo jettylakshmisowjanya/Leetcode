@@ -1,14 +1,13 @@
 class Solution {
     public int maxDepth(String s) {
-        int max=0;
-        Stack<Character> st = new Stack<>();
-        for(char c : s.toCharArray()){
-            if(c=='('){
-                st.push('(');
-                max = Math.max(max, st.size());
+        int max=0,c=0;
+        for(char ch : s.toCharArray()){
+            if(ch=='('){
+                c++;
+                max = Math.max(max, c);
             }
-            else if(c==')'){
-                st.pop();
+            else if(ch==')'){
+                c--;
             }
         }
         return max;
