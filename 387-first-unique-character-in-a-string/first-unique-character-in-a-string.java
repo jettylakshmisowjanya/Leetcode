@@ -1,12 +1,12 @@
 class Solution {
     public int firstUniqChar(String s) {
-        Map<Character, Integer> hm = new HashMap<>();
+        int[] fq = new int[26];
         for(char c : s.toCharArray()){
-            hm.put(c, hm.getOrDefault(c,0)+1);
+            fq[c-'a']++;
         }
         for(int i=0;i<s.length();i++){
             char c = s.charAt(i);
-            if(hm.get(c)==1){
+            if(fq[c-'a']==1){
                 return i;
             }
         }
