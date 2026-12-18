@@ -3,8 +3,6 @@ class Solution {
         Set<Integer> hs1 = new HashSet<>();
         Set<Integer> hs2 = new HashSet<>();
         List<List<Integer>> al = new ArrayList<>();
-        List<Integer> a1 = new ArrayList<>();
-        List<Integer> a2 = new ArrayList<>();
 
         for(int i : nums1){
             hs1.add(i);
@@ -14,18 +12,15 @@ class Solution {
             hs2.add(i);
         }
 
-        for(int i : hs1){
-            if(!hs2.contains(i)){
-                a1.add(i);
+        for(int i : nums2){
+            if(hs1.contains(i)){
+                hs1.remove(i);
+                hs2.remove(i);
             }
         }
-        for(int i : hs2){
-            if(!hs1.contains(i)){
-                a2.add(i);
-            }
-        }
-        al.add(a1);
-        al.add(a2);
+        
+        al.add(new ArrayList<>(hs1));
+        al.add(new ArrayList<>(hs2));
         return al;
     }
 }
