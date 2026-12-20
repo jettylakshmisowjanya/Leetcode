@@ -9,7 +9,10 @@ class Solution {
             while(r-l+1-mf > k && l<r){
                 char d = s.charAt(l++);
                 fq = --freq[d-'A'];
-                mf = Math.max(mf, fq);
+                mf = 0;
+                for(int i = 0;i<26;i++){
+                    mf = Math.max(mf, freq[i]);
+                }
             }
             max = Math.max(max, r-l+1);
         }
