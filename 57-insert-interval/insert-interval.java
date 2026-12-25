@@ -9,10 +9,8 @@ class Solution {
             }
             else if(e<intervals[i][0]){
                 al.add(new int[]{s,e});
-                for(int j=i;j<intervals.length;j++){
-                    al.add(intervals[j]);
-                }
-                return al.toArray(new int[al.size()][2]);
+                s = intervals[i][0];
+                e = intervals[i][1];
             }
             else{
                 s = Math.min(s, intervals[i][0]);
@@ -20,6 +18,8 @@ class Solution {
             }
         }
         al.add(new int[]{s,e});
-        return al.toArray(new int[al.size()][2]);
+        int n = al.size();
+        
+        return al.toArray(new int[n][2]);
     }
 }
