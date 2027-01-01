@@ -1,36 +1,33 @@
 class Solution {
     public int myAtoi(String s) {
-        boolean neg = false;
-        boolean flag = false;
-        long ans = 0;
-        for(int i=0;i<s.length();i++){
-            char c = s.charAt(i);
-            if(Character.isDigit(c)){
-                ans = ans*10 + c - '0';
-                flag = true;
+        int i = 0, n = s.length();
+        int ans = 0;
+        boolean sign = false;
 
-                if(!neg && ans > Integer.MAX_VALUE){
-                    return Integer.MAX_VALUE;
-                }
+        // Skip leading spaces
+        while(i < n && s.charAt(i) == ' '){
+            i++;
+        }
 
-                if(neg && -ans < Integer.MIN_VALUE){
-                    return Integer.MIN_VALUE;
-                }
+        // Handle sign
+        if(i < n && (s.charAt(i) == '-' || s.charAt(i) == '+')){
+            sign = (s.charAt(i) == '-');
+            i++;
+        }
+        while(i < n && Character.isDigit(s.charAt(i))){
+            int digit = s.charAt(i) - '0';
+
+            // Check overflow before multiplication
+            if(ans > Integer.MAX_VALUE / 10 ||
+               (ans == Integer.MAX_VALUE / 10 && digit > 7)){
+                return !sign ? Integer.MAX_VALUE : Integer.MIN_VALUE;
             }
-            else if((c=='-' || c=='+') && !flag)
-            {
-                neg = (c=='-');
-                flag = true;
-            }
-            else if(c == ' ' && !flag){
-                continue;
-            }
-            else{
-                break;
-            }
+
+            ans = ans * 10 + digit;
+            i++;
         }
         
-        if(neg){
+        if(sign){
             ans = -ans;
         }
         return (int) ans;
