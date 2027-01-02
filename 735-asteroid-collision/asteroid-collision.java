@@ -6,20 +6,15 @@ class Solution {
         for(int i=n-1;i>=0;i--){
             f = false;
             while(!st.isEmpty() && st.peek()<0 && asteroids[i]>0){
-                if(-st.peek() <= asteroids[i]){
-                    if(-st.peek() == asteroids[i]){
-                        st.pop();
-                        f = true;
-                        break;
-                    }
-                    else{
-                        st.pop();
-                    } 
+                if(-st.peek() < asteroids[i]){
+                    st.pop();
+                    continue;
                 } 
-                else{
-                    f = true;
-                    break;
+                else if(-st.peek() == asteroids[i]){
+                    st.pop();
                 }
+                f = true;
+                break;
             }
             if(!f){
                 st.push(asteroids[i]);
